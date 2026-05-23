@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B DJIWO Massage - Premium Therapy & Healing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a4d2e;
+            --secondary: #af8f6f;
+            --accent: #e8dfca;
+            --text-dark: #2c3333;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fcfbf7;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Loading Screen Animation */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: #0d1e15;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        .welcome-text {
+            color: #af8f6f;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: pulseText 2.5s infinite ease-in-out;
+            text-align: center;
+        }
+
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.3; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(175, 143, 111, 0.2);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            position: absolute;
+            height: 100%;
+            background: #af8f6f;
+            width: 0%;
+            animation: loadingMove 5s linear forwards;
+        }
+
+        @keyframes loadingMove {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Decorative Background */
+        .bg-pattern {
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d6a4f 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #af8f6f, #8d745a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating-wa {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="welcome-text font-serif text-2xl md:text-4xl px-6">
+            Welcome to <br> <span class="text-white font-bold tracking-widest mt-2 block">B DJIWO MASSAGE</span>
+        </div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000">
+        
+        <!-- Navbar -->
+        <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-[#1a4d2e] rounded-full flex items-center justify-center">
+                        <span class="text-white font-serif font-bold text-xl">B</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tighter text-[#1a4d2e]">DJIWO MASSAGE</span>
+                </div>
+                <button onclick="sendWA('Halo B DJIWO, saya ingin booking layanan massage.')" class="hidden md:block bg-[#1a4d2e] text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition transform hover:scale-105 font-semibold text-sm">
+                    Book Now
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative py-16 px-6 overflow-hidden">
+            <div class="max-w-7xl mx-auto text-center relative z-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-[#1a4d2e] text-xs font-bold uppercase tracking-widest mb-4">Pijat & Terapi Profesional</span>
+                <h1 class="text-4xl md:text-6xl font-serif text-[#1a4d2e] mb-6 leading-tight">Relaksasi Tubuh <br> & Ketenangan Jiwa</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-10 text-lg">Hadirkan kenyamanan spa eksklusif langsung ke tempat Anda. Kami melayani terapi pijat profesional khusus untuk wanita dengan terapis berpengalaman.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                    <button onclick="scrollToMenu()" class="w-full md:w-auto px-8 py-4 bg-[#af8f6f] text-white rounded-xl shadow-lg hover:shadow-xl transition-all font-bold">
+                        <i class="fa-solid fa-clipboard-list mr-2"></i> Lihat Daftar Harga
+                    </button>
+                    <button onclick="sendWA('Halo B DJIWO, saya ingin berkonsultasi mengenai layanan pijat.')" class="w-full md:w-auto px-8 py-4 bg-[#1a4d2e] text-white rounded-xl shadow-lg hover:shadow-xl transition-all font-bold">
+                        <i class="fa-brands fa-whatsapp mr-2 text-xl"></i> Chat WhatsApp
+                    </button>
+                </div>
+            </div>
+            <!-- Decorative circle -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-50 rounded-full blur-3xl opacity-60"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-[#af8f6f15] rounded-full blur-3xl opacity-60"></div>
+        </section>
+
+        <!-- Price List Section -->
+        <section id="menu" class="py-20 px-6 bg-[#f7f3ed]">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-serif text-[#1a4d2e] mb-4">Daftar Harga Menu</h2>
+                    <div class="w-24 h-1 bg-[#af8f6f] mx-auto mb-4"></div>
+                    <p class="text-gray-500 italic">Pilih layanan terbaik untuk kebugaran Anda hari ini</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Basic Packages -->
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fa-solid fa-spa text-[#af8f6f] text-xl"></i>
+                            <h3 class="text-xl font-bold text-[#1a4d2e]">Massage & Refleksi</h3>
+                        </div>
+                        
+                        <!-- Item 1 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h4 class="font-bold text-gray-800 mb-2">Full Body Massage</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>60 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 100.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 150.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 190.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h4 class="font-bold text-gray-800 mb-2">Refleksi</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>60 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 100.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 150.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 190.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Combo Packages -->
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fa-solid fa-leaf text-[#af8f6f] text-xl"></i>
+                            <h3 class="text-xl font-bold text-[#1a4d2e]">Paket Kombinasi</h3>
+                        </div>
+
+                        <!-- Item 3: Totok & Refleksi -->
+                        <div class="glass-card p-6 rounded-2xl border-l-4 border-l-[#af8f6f]">
+                            <h4 class="font-bold text-gray-800 mb-1">FB Massage & Totok Wajah</h4>
+                            <p class="text-[10px] text-gray-400 mb-3 uppercase tracking-wider">Pilihan Terpopuler</p>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 160.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 200.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 4: FB & Refleksi -->
+                        <div class="glass-card p-6 rounded-2xl border-l-4 border-l-[#af8f6f]">
+                            <h4 class="font-bold text-gray-800 mb-3">FB Massage & Refleksi</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 160.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 200.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 5: Kerokan -->
+                        <div class="glass-card p-6 rounded-2xl border-l-4 border-l-[#af8f6f]">
+                            <h4 class="font-bold text-gray-800 mb-3">FB Massage & Kerokan</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 160.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 200.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premium Packages -->
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fa-solid fa-gem text-[#af8f6f] text-xl"></i>
+                            <h3 class="text-xl font-bold text-[#1a4d2e]">Layanan Premium</h3>
+                        </div>
+
+                        <!-- Hot Stone -->
+                        <div class="glass-card p-6 rounded-2xl bg-gradient-to-br from-white to-orange-50">
+                            <h4 class="font-bold text-gray-800 mb-3">Hot Stone & Body Massage</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 210.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 260.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scrub -->
+                        <div class="glass-card p-6 rounded-2xl bg-gradient-to-br from-white to-orange-50">
+                            <h4 class="font-bold text-gray-800 mb-3">FB Massage & Scrub</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 170.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 220.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bekam -->
+                        <div class="glass-card p-6 rounded-2xl bg-[#1a4d2e] text-white">
+                            <h4 class="font-bold mb-3">Bekam Basah & Body Massage</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm border-b border-emerald-800 pb-2">
+                                    <span>60 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 245.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm border-b border-emerald-800 pb-2">
+                                    <span>90 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 280.000</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span>120 Menit</span>
+                                    <span class="font-bold text-[#af8f6f]">Rp 310.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Notes -->
+        <section class="py-16 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-50 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold text-[#1a4d2e] mb-8 flex items-center">
+                            <i class="fa-solid fa-circle-info mr-3 text-[#af8f6f]"></i> Catatan Penting
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-orange-100 p-3 rounded-full text-orange-600">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Cabang Bali</h4>
+                                    <p class="text-sm text-gray-500">Khusus wilayah Bali, harga dapat berbeda dari daftar di atas. Silahkan hubungi admin untuk detailnya.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-emerald-100 p-3 rounded-full text-emerald-600">
+                                    <i class="fa-solid fa-truck-fast"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Free Ongkir</h4>
+                                    <p class="text-sm text-gray-500">Nikmati layanan transportasi gratis untuk kedatangan terapis ke semua cabang kami.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-purple-100 p-3 rounded-full text-purple-600">
+                                    <i class="fa-solid fa-person-dress"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Khusus Wanita</h4>
+                                    <p class="text-sm text-gray-500">Kami menjaga privasi dan kenyamanan Anda dengan hanya menyediakan terapis wanita untuk klien wanita.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-blue-100 p-3 rounded-full text-blue-600">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Request Khusus</h4>
+                                    <p class="text-sm text-gray-500">Tersedia pijat hamil, laktasi, turun peranakan, keseleo, hingga bayi & balita.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA & Footer -->
+        <footer class="bg-[#0d1e15] text-white pt-20 pb-10 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-serif mb-6">Siap Untuk Rileks?</h2>
+                    <p class="text-gray-400 mb-10 max-w-xl mx-auto">Klik tombol di bawah untuk terhubung langsung dengan admin kami dan atur jadwal treatment Anda hari ini.</p>
+                    <button onclick="sendWA('Halo B DJIWO, saya ingin reservasi pijat sekarang. Apakah ada slot kosong?')" class="group relative px-10 py-5 bg-[#af8f6f] rounded-full text-white font-bold text-lg overflow-hidden transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(175,143,111,0.4)]">
+                        <span class="relative z-10 flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp text-2xl mr-3"></i> Pesan Sekarang (+62 813-5858-8818)
+                        </span>
+                        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    </button>
+                </div>
+
+                <div class="border-t border-emerald-900 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-[#af8f6f] rounded-full flex items-center justify-center text-sm font-bold">B</div>
+                        <span class="font-bold tracking-widest text-lg">B DJIWO MASSAGE</span>
+                    </div>
+                    <div class="text-gray-500 text-sm">
+                        &copy; 2024 B DJIWO Massage & Therapy. All Rights Reserved.
+                    </div>
+                    <div class="flex space-x-6 text-xl text-gray-400">
+                        <a href="#" class="hover:text-[#af8f6f] transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-[#af8f6f] transition"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-[#af8f6f] transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating Action Button -->
+        <div class="fixed bottom-6 right-6 z-50 floating-wa">
+            <button onclick="sendWA('Halo B DJIWO, saya ingin menanyakan detail layanan.')" class="w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:bg-[#128C7E] transition-all transform hover:rotate-12 border-4 border-white">
+                <i class="fa-brands fa-whatsapp"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Splash Screen Logic
+        window.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('splash-screen');
+            const main = document.getElementById('main-content');
+            
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+                main.classList.remove('opacity-0');
+                main.classList.add('opacity-100');
+            }, 5000);
+        });
+
+        // Scroll to Menu function
+        function scrollToMenu() {
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // WhatsApp Functionality
+        function sendWA(customMessage) {
+            const phone = "6281358588818";
+            const message = encodeURIComponent(customMessage);
+            const url = `https://wa.me/${phone}?text=${message}`;
+            window.open(url, '_blank');
+        }
+
+        // Scroll Reveal Effect
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (cardTop < windowHeight - 50) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
